@@ -41,6 +41,8 @@ def build_entry():
     text lands at 971 including the final newline, so assert both
     the exact length and the cap before anything is written.
     """
+    # Blank lines separate the blocks so a sender can copy one
+    # section at a time without dragging the rest along.
     entry = "\n\n".join([SUBJECTS, EMAIL, FOLLOW_UP, RULES]) + "\n"
     assert len(entry) == 971, f"expected 971 characters, got {len(entry)}"
     assert len(entry) <= 1000, "over the 1000-character cap"
